@@ -1,0 +1,420 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#c6aa91" />
+
+  <title>BookNest | Digital Library</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <a href="#dashboard" class="logo">
+      <span class="logo-mark">B</span>
+      <span>BookNest</span>
+    </a>
+
+    <div class="sidebar-menu">
+      <p class="sidebar-label">MENU</p>
+
+      <nav>
+        <a href="#dashboard" class="nav-link active">
+          <span class="nav-icon">⌂</span>
+          <span>Discover</span>
+        </a>
+
+        <a href="#library" class="nav-link">
+          <span class="nav-icon">▤</span>
+          <span>My Library</span>
+        </a>
+
+        <a href="#add-book" class="nav-link">
+          <span class="nav-icon">＋</span>
+          <span>Add a Book</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-line"></div>
+
+      <p class="sidebar-label">COLLECTION</p>
+
+      <nav>
+        <a href="#library" class="nav-link">
+          <span class="nav-icon">♡</span>
+          <span>All Books</span>
+        </a>
+
+        <a href="#library" class="nav-link">
+          <span class="nav-icon">✓</span>
+          <span>Available</span>
+        </a>
+
+        <a href="#library" class="nav-link">
+          <span class="nav-icon">↗</span>
+          <span>Borrowed</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-quote">
+        <span class="quote-mark">“</span>
+        <p>A room without books is like a body without a soul.</p>
+        <small>— Marcus Tullius Cicero</small>
+      </div>
+
+      <p class="sidebar-copyright">© 2026 BOOKNEST</p>
+    </div>
+
+  </aside>
+
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+
+      <div class="mobile-logo">
+        <span class="logo-mark">B</span>
+        <span>BookNest</span>
+      </div>
+
+      <div class="topbar-left">
+        <p class="topbar-date">YOUR PERSONAL BOOK COLLECTION</p>
+        <h1>Discover & enjoy.</h1>
+      </div>
+
+      <div class="topbar-right">
+
+        <div class="top-search">
+          <span>⌕</span>
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Search for a book..."
+            aria-label="Search for a book"
+          />
+        </div>
+
+        <a href="#add-book" class="top-add-btn">
+          <span>＋</span>
+          Add book
+        </a>
+
+      </div>
+
+    </header>
+
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="dashboard-section">
+
+      <!-- STATISTICS -->
+      <div class="stats-grid">
+
+        <article class="stat-card">
+          <div class="stat-heading">
+            <span>Total books</span>
+            <span class="stat-icon">▤</span>
+          </div>
+          <h2 id="total-books">0</h2>
+          <p>In your collection</p>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-heading">
+            <span>Available books</span>
+            <span class="stat-icon">✓</span>
+          </div>
+          <h2 id="available-books">0</h2>
+          <p>Ready to be borrowed</p>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-heading">
+            <span>Borrowed books</span>
+            <span class="stat-icon">↗</span>
+          </div>
+          <h2 id="borrowed-books">0</h2>
+          <p>Currently on loan</p>
+        </article>
+
+      </div>
+
+
+      <!-- WELCOME AND FEATURED PANEL -->
+      <div class="dashboard-feature-grid">
+
+        <section class="welcome-panel">
+
+          <div class="welcome-text">
+            <p class="small-heading">WELCOME TO YOUR BOOKSHELF</p>
+
+            <h2>
+              Every book holds<br />
+              a <em>new adventure.</em>
+            </h2>
+
+            <p class="welcome-description">
+              A quiet place for your favourite stories, fresh ideas
+              and everything you love to read.
+            </p>
+
+            <a href="#library" class="welcome-button">
+              Explore my library <span>→</span>
+            </a>
+          </div>
+
+          <div class="open-book-art" aria-hidden="true">
+            <div class="open-book">
+              <div class="book-page left-page">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+
+              <div class="book-page right-page">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+
+            <div class="book-shadow"></div>
+            <p class="book-caption">A WORLD OF POSSIBILITIES</p>
+          </div>
+
+        </section>
+
+
+        <!-- BOOKSHELF SIDE PANEL -->
+        <aside class="bookshelf-panel">
+
+          <div class="panel-heading">
+            <p class="small-heading">A LITTLE INSPIRATION</p>
+            <h2>Your reading corner</h2>
+          </div>
+
+          <div class="stacked-books" aria-hidden="true">
+            <div class="stack-book stack-one">
+              <span>THE ART OF READING</span>
+            </div>
+
+            <div class="stack-book stack-two">
+              <span>GROW THROUGH WORDS</span>
+            </div>
+
+            <div class="stack-book stack-three">
+              <span>STORIES & IDEAS</span>
+            </div>
+          </div>
+
+          <div class="panel-bottom">
+            <span class="panel-star">✦</span>
+            <p>Make room for one more story.</p>
+          </div>
+
+        </aside>
+
+      </div>
+
+    </section>
+
+
+    <!-- BOOK COLLECTION -->
+    <section class="library-section" id="library">
+
+      <div class="section-heading">
+
+        <div>
+          <p class="small-heading">YOUR PERSONAL COLLECTION</p>
+          <h2>Browse your bookshelf</h2>
+          <p class="section-description">
+            All your books, neatly arranged in one place.
+          </p>
+        </div>
+
+        <a href="#add-book" class="section-add-link">
+          ＋ Add new book
+        </a>
+
+      </div>
+
+
+      <!-- FILTERS -->
+      <div class="filter-container">
+
+        <select id="genre-filter" aria-label="Filter by genre">
+          <option value="all">All Categories</option>
+          <option value="Fiction">Fiction</option>
+          <option value="Technology">Technology</option>
+          <option value="Science">Science</option>
+          <option value="History">History</option>
+          <option value="Business">Business</option>
+          <option value="Education">Education</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <select id="status-filter" aria-label="Filter by status">
+          <option value="all">All Status</option>
+          <option value="Available">Available</option>
+          <option value="Borrowed">Borrowed</option>
+        </select>
+
+      </div>
+
+
+      <!-- BOOKS -->
+      <div class="books-grid" id="books-grid"></div>
+
+
+      <!-- EMPTY STATE -->
+      <div class="empty-state" id="empty-state">
+
+        <div class="empty-book-icon">▤</div>
+
+        <h3>Your bookshelf is still waiting.</h3>
+
+        <p>
+          There are no books here yet. Add your first book
+          and start building your collection.
+        </p>
+
+        <a href="#add-book" class="empty-button">
+          Add your first book →
+        </a>
+
+      </div>
+
+    </section>
+
+
+    <!-- ADD BOOK -->
+    <section class="add-section" id="add-book">
+
+      <div class="add-section-heading">
+        <div>
+          <p class="small-heading">EXPAND YOUR COLLECTION</p>
+          <h2>Add a new book</h2>
+          <p class="section-description">
+            Enter the book details to add it to your bookshelf.
+          </p>
+        </div>
+
+        <div class="add-decoration">✦</div>
+      </div>
+
+
+      <form id="add-book-form">
+
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label for="book-title">Book title <span>*</span></label>
+            <input
+              type="text"
+              id="book-title"
+              placeholder="Enter book title"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="book-author">Author <span>*</span></label>
+            <input
+              type="text"
+              id="book-author"
+              placeholder="Enter author's name"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="book-genre">Genre / Category <span>*</span></label>
+            <select id="book-genre" required>
+              <option value="">Select a category</option>
+              <option value="Fiction">Fiction</option>
+              <option value="Technology">Technology</option>
+              <option value="Science">Science</option>
+              <option value="History">History</option>
+              <option value="Business">Business</option>
+              <option value="Education">Education</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="book-year">Publication year <span>*</span></label>
+            <input
+              type="number"
+              id="book-year"
+              placeholder="e.g. 2024"
+              min="1"
+              required
+            />
+          </div>
+
+          <div class="form-group full-width">
+            <label for="book-cover">
+              Book cover image URL <small>Optional</small>
+            </label>
+            <input
+              type="url"
+              id="book-cover"
+              placeholder="Paste your book cover image URL"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="book-status">Book status <span>*</span></label>
+            <select id="book-status" required>
+              <option value="">Select book status</option>
+              <option value="Available">Available</option>
+              <option value="Borrowed">Borrowed</option>
+            </select>
+          </div>
+
+        </div>
+
+
+        <div class="form-actions">
+          <button type="reset" class="reset-btn">Clear form</button>
+          <button type="submit" class="submit-btn">
+            ＋ Add to bookshelf
+          </button>
+        </div>
+
+      </form>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-brand">BOOKNEST<span>.</span></div>
+      <p>Made for readers, thinkers and lifelong learners.</p>
+      <small>© 2026 BookNest</small>
+    </footer>
+
+  </main>
+
+  <script src="js/script.js"></script>
+
+</body>
+</html>
