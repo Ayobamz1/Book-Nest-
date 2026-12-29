@@ -138,7 +138,7 @@ const displayBooks = () => {
                 ${book.status}
               </span>
 
-              <button class="status-btn">
+              <button class="status-btn" onclick="changeBookStatus(${book.id})">
                 Change Status
               </button>
 
@@ -165,4 +165,16 @@ const changeBookStatus = (id) => {
   localStorage.setItem("books", JSON.stringify(books));
 
   displayBooks();
-}
+};
+
+const deleteBook = (id) => {
+  let confirmDelete = confirm("Are you sure you wanna delte this.");
+
+  if (confirmDelete) {
+    books = books.filter((book) => book.id !== id);
+
+    localStorage.setItem("books", JSON.stringify(books));
+
+    displayBooks();
+  }
+};
