@@ -23,6 +23,13 @@ let searchInput = document.getElementById("search-input");
 let genreFilter = document.getElementById("genre-filter");
 let statusFilter = document.getElementById("status-filter");
 
+// DELETE MODAL
+let deleteModal = document.getElementById("delete-modal");
+let cancelDelete = document.getElementById("cancel-delete");
+let confirmDelete = document.getElementById("confirm-delete");
+
+let selectedBookId = null;
+
 const addBook = () => {
   let newBook = {
     id: Date.now(),
@@ -142,7 +149,7 @@ const displayBooks = () => {
                 Change Status
               </button>
 
-              <button class="delete-btn">
+              <button class="delete-btn" onclick="deleteBook(${book.id})">
                 Delete
               </button>
             </div>
@@ -167,14 +174,37 @@ const changeBookStatus = (id) => {
   displayBooks();
 };
 
+// const deleteBook = (id) => {
+//   let confirmDelete = confirm("Are you sure you wanna delte this.");
+
+//   if (confirmDelete) {
+//     books = books.filter((book) => book.id !== id);
+
+//     localStorage.setItem("books", JSON.stringify(books));
+
+//     displayBooks();
+//   }
+// };
+
 const deleteBook = (id) => {
-  let confirmDelete = confirm("Are you sure you wanna delte this.");
+  selectedBookId = id;
 
-  if (confirmDelete) {
-    books = books.filter((book) => book.id !== id);
+  deleteModal.style.display = "flex";
+};
 
-    localStorage.setItem("books", JSON.stringify(books));
+cancelDelete.onclick = () => {
+  deleteModal.style.display = "none";
+  selectedBookId = null;
+};
 
-    displayBooks();
-  }
+confirmDelete.onclick = () => {
+  books = books.filter((book) => book.id !== selectedBookId);
+
+  localStorage.setItem("books", JSON.stringify(books));
+
+  deleteModal.style.display = "none";
+
+  selectedBookId = null;
+
+  displayBooks();
 };
