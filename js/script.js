@@ -39,6 +39,8 @@ const addBook = () => {
   localStorage.setItem("books", JSON.stringify(books));
 
   addBookForm.reset();
+
+  displayBooks();
 };
 
 addBookForm.onsubmit = (event) => {
@@ -55,18 +57,28 @@ const displayBooks = () => {
     emptyState.style.display = "none";
 
     books.forEach((book) => {
-      let bookCard = document.createElement("div");
+      booksGrid.innerHTML += `
+        <div class="book-card">
+          <h3>${book.title}</h3>
+          <p>${book.author}</p>
+          <p>${book.genre}</p>
+          <p>${book.year}</p>
+          <p>${book.status}</p>
+        </div>`;
 
-      bookCard.classList.add("book-card");
+      // let bookCard = document.createElement("div");
 
-      bookCard.innerHTML = `
-        <h3>${book.title}</h3>
-        <p>${book.author}</p>
-        <p>${book.genre}</p>
-        <p>${book.year}</p>
-        <p>${book.status}</p>`;
+      // bookCard.classList.add("book-card");
 
-        booksGrid.appendChild(bookCard);
+      // bookCard.innerHTML = `
+      //   <h3>${book.title}</h3>
+      //   <p>${book.author}</p>
+      //   <p>${book.genre}</p>
+      //   <p>${book.year}</p>
+      //   <p>${book.status}</p>`;
+
+      //   booksGrid.appendChild(bookCard);
     });
   }
 };
+displayBooks();
