@@ -48,6 +48,40 @@ addBookForm.onsubmit = (event) => {
   addBook();
 };
 
+// const displayBooks = () => {
+//   booksGrid.innerHTML = "";
+
+//   if (books.length === 0) {
+//     emptyState.style.display = "block";
+//   } else {
+//     emptyState.style.display = "none";
+
+//     books.forEach((book) => {
+//       booksGrid.innerHTML += `
+//         <div class="book-card">
+//           <h3>${book.title}</h3>
+//           <p>${book.author}</p>
+//           <p>${book.genre}</p>
+//           <p>${book.year}</p>
+//           <p>${book.status}</p>
+//         </div>`;
+
+//       let bookCard = document.createElement("div");
+
+//       bookCard.classList.add("book-card");
+
+//       bookCard.innerHTML = `
+//         <h3>${book.title}</h3>
+//         <p>${book.author}</p>
+//         <p>${book.genre}</p>
+//         <p>${book.year}</p>
+//         <p>${book.status}</p>`;
+
+//         booksGrid.appendChild(bookCard);
+//     });
+//   }
+// };
+
 const displayBooks = () => {
   booksGrid.innerHTML = "";
 
@@ -57,27 +91,63 @@ const displayBooks = () => {
     emptyState.style.display = "none";
 
     books.forEach((book) => {
+      let coverHTML = "";
+
+      if (book.cover) {
+        coverHTML = `
+          <img src="${book.cover}" alt="${book.title} cover"
+          class="book-cover">`;
+      } else {
+        coverHTML = `
+          <div class="book-cover-placeholder">
+            <span>${book.title}</span>
+            <small>BOOKNEST</small>
+          </div>`;
+      }
+
       booksGrid.innerHTML += `
         <div class="book-card">
-          <h3>${book.title}</h3>
-          <p>${book.author}</p>
-          <p>${book.genre}</p>
-          <p>${book.year}</p>
-          <p>${book.status}</p>
+
+          <div class="book-cover-wrapper">
+            ${coverHTML}
+          </div>
+
+          <div class="book-info">
+
+            <span class="book-category">
+              ${book.genre}
+            </span>
+
+            <h3>${book.title}</h3>
+
+            <p class="book-author">
+              By ${book.author}
+            </p>
+
+            <p class="book-year">
+              Published: ${book.year}
+            </p>
+
+            <div class="book-actions">
+
+              <span class="book-status ${
+                book.status === "Available"
+                  ? "status-available"
+                  : "status-borrowed"
+              }">
+                ${book.status}
+              </span>
+
+              <button class="status-btn">
+                Change Status
+              </button>
+
+              <button class="delete-btn">
+                Delete
+              </button>
+            </div>
+          </div>
         </div>`;
-
-      // let bookCard = document.createElement("div");
-
-      // bookCard.classList.add("book-card");
-
-      // bookCard.innerHTML = `
-      //   <h3>${book.title}</h3>
-      //   <p>${book.author}</p>
-      //   <p>${book.genre}</p>
-      //   <p>${book.year}</p>
-      //   <p>${book.status}</p>`;
-
-      //   booksGrid.appendChild(bookCard);
     });
   }
 };
