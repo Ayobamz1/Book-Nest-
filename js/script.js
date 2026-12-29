@@ -152,3 +152,17 @@ const displayBooks = () => {
   }
 };
 displayBooks();
+
+const changeBookStatus = (id) => {
+  let selectedBook = books.find((book) => book.id === id);
+
+  if (selectedBook.status === "Available") {
+    selectedBook.status = "Borrowed";
+  } else {
+    selectedBook.status = "Available";
+  }
+
+  localStorage.setItem("books", JSON.stringify(books));
+
+  displayBooks();
+}
