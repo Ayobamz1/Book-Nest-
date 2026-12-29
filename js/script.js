@@ -24,25 +24,49 @@ let genreFilter = document.getElementById("genre-filter");
 let statusFilter = document.getElementById("status-filter");
 
 const addBook = () => {
-    let newBook = {
-        id: Date.now(),
-        title: bookTitle.value,
-        author: bookAuthor.value,
-        genre: bookGenre.value,
-        year: bookYear.value,
-        cover: bookCover.value,
-        status: bookStatus.value
-    }
+  let newBook = {
+    id: Date.now(),
+    title: bookTitle.value,
+    author: bookAuthor.value,
+    genre: bookGenre.value,
+    year: bookYear.value,
+    cover: bookCover.value,
+    status: bookStatus.value,
+  };
 
-    books.push(newBook);
+  books.push(newBook);
 
-    localStorage.setItem("books", JSON.stringify(books));
+  localStorage.setItem("books", JSON.stringify(books));
 
-    addBookForm.reset();
+  addBookForm.reset();
 };
 
 addBookForm.onsubmit = (event) => {
-    event.preventDefault();
-    addBook();
-}
+  event.preventDefault();
+  addBook();
+};
 
+const displayBooks = () => {
+  booksGrid.innerHTML = "";
+
+  if (books.length === 0) {
+    emptyState.style.display = "block";
+  } else {
+    emptyState.style.display = "none";
+
+    books.forEach((book) => {
+      let bookCard = document.createElement("div");
+
+      bookCard.classList.add("book-card");
+
+      bookCard.innerHTML = `
+        <h3>${book.title}</h3>
+        <p>${book.author}</p>
+        <p>${book.genre}</p>
+        <p>${book.year}</p>
+        <p>${book.status}</p>`;
+
+        booksGrid.appendChild(bookCard);
+    });
+  }
+};
