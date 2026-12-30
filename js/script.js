@@ -175,6 +175,10 @@ displayBooks();
 const changeBookStatus = (id) => {
   let selectedBook = books.find((book) => book.id === id);
 
+  if (!selectedBook) {
+    return;
+  }
+
   if (selectedBook.status === "Available") {
     selectedBook.status = "Borrowed";
   } else {
