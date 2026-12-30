@@ -99,15 +99,15 @@ const updateStatistics = () => {
   ).length;
 };
 
-const displayBooks = () => {
+const displayBooks = (bookList = books) => {
   booksGrid.innerHTML = "";
 
-  if (books.length === 0) {
+  if (bookList.length === 0) {
     emptyState.style.display = "block";
   } else {
     emptyState.style.display = "none";
 
-    books.forEach((book) => {
+    bookList.forEach((book) => {
       let coverHTML = "";
 
       if (book.cover) {
@@ -221,14 +221,27 @@ confirmDelete.onclick = () => {
   displayBooks();
 };
 
-const filterBooks = (book) => {
+const filterBooks = () => {
   let searchValue = searchInput.value.toLowerCase();
   let selectedGenre = genreFilter.value;
   let selectedStatus = statusFilter.value;
 
-  let matchesSearch = book.title.toLowerCase().includes(searchValue) || book.author.toLowerCase().includes(searchValue);
-  let matchesGenre = selectedGenre === "all" || book.genre === selectedGenre;
-  let matchesStatus = selectedStatus === "all" || book.status === selectedStatus;
+  let filteredBooks = books.filter((book) => {
+    let matchesSearch =
+      book.title.toLowerCase().includes(searchValue) ||
+      book.author.toLowerCase().includes(searchValue);
 
-  return matchesSearch && matchesGenre && matchesStatus;
-}
+    let matchesGenre = selectedGenre === "all" || book.genre === selectedGenre;
+
+    let matchesStatus =
+      selectedStatus === "all" || book.status === selectedStatus;
+
+    return matchesSearch && matchesGenre && matchesStatus;
+  });
+
+  displayBooks(filteredBooks);
+};
+
+searchInput.oninput = filterBooks;
+genreFilter.onchange = filterBooks;
+statusFilter.onchange = filterBooks;
