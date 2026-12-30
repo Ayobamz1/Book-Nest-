@@ -221,4 +221,14 @@ confirmDelete.onclick = () => {
   displayBooks();
 };
 
+const filterBooks = (book) => {
+  let searchValue = searchInput.value.toLowerCase();
+  let selectedGenre = genreFilter.value;
+  let selectedStatus = statusFilter.value;
 
+  let matchesSearch = book.title.toLowerCase().includes(searchValue) || book.author.toLowerCase().includes(searchValue);
+  let matchesGenre = selectedGenre === "all" || book.genre === selectedGenre;
+  let matchesStatus = selectedStatus === "all" || book.status === selectedStatus;
+
+  return matchesSearch && matchesGenre && matchesStatus;
+}
