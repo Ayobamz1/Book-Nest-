@@ -89,6 +89,16 @@ addBookForm.onsubmit = (event) => {
 //   }
 // };
 
+const updateStatistics = () => {
+  totalBooks.textContent = books.length;
+  availableBooks.textContent = books.filter(
+    (book) => book.status === "Available",
+  ).length;
+  borrowedBooks.textContent = books.filter(
+    (book) => book.status === "Borrowed",
+  ).length;
+};
+
 const displayBooks = () => {
   booksGrid.innerHTML = "";
 
@@ -157,6 +167,8 @@ const displayBooks = () => {
         </div>`;
     });
   }
+
+  updateStatistics();
 };
 displayBooks();
 
@@ -208,3 +220,5 @@ confirmDelete.onclick = () => {
 
   displayBooks();
 };
+
+
