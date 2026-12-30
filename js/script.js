@@ -47,7 +47,7 @@ const addBook = () => {
 
   addBookForm.reset();
 
-  displayBooks();
+  filterBooks();
 };
 
 addBookForm.onsubmit = (event) => {
@@ -183,7 +183,7 @@ const changeBookStatus = (id) => {
 
   localStorage.setItem("books", JSON.stringify(books));
 
-  displayBooks();
+  filterBooks();
 };
 
 // const deleteBook = (id) => {
@@ -218,7 +218,7 @@ confirmDelete.onclick = () => {
 
   selectedBookId = null;
 
-  displayBooks();
+  filterBooks();
 };
 
 const filterBooks = () => {
