@@ -249,3 +249,56 @@ const filterBooks = () => {
 searchInput.oninput = filterBooks;
 genreFilter.onchange = filterBooks;
 statusFilter.onchange = filterBooks;
+
+// MOBILE SIDEBAR
+let menuToggle = document.getElementById("menu-toggle");
+let sidebar = document.querySelector(".sidebar");
+let sidebarOverlay = document.getElementById("sidebar-overlay");
+let sidebarClose = document.getElementById("sidebar-close");
+
+if (menuToggle && sidebar && sidebarOverlay && sidebarClose) {
+
+  const closeSidebar = () => {
+    sidebar.classList.remove("show-sidebar");
+    sidebarOverlay.classList.remove("show-overlay");
+    document.body.classList.remove("menu-open");
+
+    menuToggle.textContent = "☰";
+
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation");
+  };
+
+  menuToggle.onclick = () => {
+    let isOpen = sidebar.classList.toggle("show-sidebar");
+
+    sidebarOverlay.classList.toggle("show-overlay");
+    document.body.classList.toggle("menu-open");
+
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+
+    menuToggle.setAttribute("aria-expanded", isOpen);
+    menuToggle.setAttribute(
+      "aria-label",
+      isOpen ? "Close navigation" : "Open navigation"
+    );
+  };
+
+  sidebarClose.onclick = closeSidebar;
+
+  sidebarOverlay.onclick = closeSidebar;
+
+  document.querySelectorAll(".nav-link").forEach((link) => {
+    link.onclick = closeSidebar;
+  });
+
+  document.onclick = (event) => {
+    if (
+      sidebar.classList.contains("show-sidebar") &&
+      !sidebar.contains(event.target) &&
+      !menuToggle.contains(event.target)
+    ) {
+      closeSidebar();
+    }
+  };
+}
